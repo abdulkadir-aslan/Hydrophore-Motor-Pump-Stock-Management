@@ -244,6 +244,7 @@ class Order(models.Model):
         verbose_name_plural = "İş Emirleri"
         ordering = ['-work_order_plug']
 
+    
     # ==================== STATE METHODS ====================
 
     def complete_disassembly(self, disassembly_plug):
@@ -278,12 +279,19 @@ class Order(models.Model):
     def start_repair(self):
         """3 -> 4"""
         self.operation_type = "4"
-        self.save()
         Repair.objects.create(
             order=self,
             engine=self.disassembled_engine,
             pump=self.disassembled_pump,
         )
+        if self.situation == "installation":
+            inventory = self.inventory
+            if self.operation_engine in ["engine","engine_pump"]:
+                inventory.engine = self.mounted_engine
+            if self.operation_engine in ["pump","engine_pump"]:
+                inventory.pump = self.mounted_pump
+            inventory.save()
+        self.save()
 
     def activate_repair_transfer(self):
         """5 -> 4 : Activate repair transfer"""

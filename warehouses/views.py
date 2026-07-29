@@ -332,6 +332,27 @@ def inventory_edit(request, pk):
     })
 
 @admin
+def inventory_admin_edit(request, pk):
+    inventory = get_object_or_404(Inventory, pk=pk)
+
+    if request.method == "POST":
+        form = InventoryAdminForm(request.POST, instance=inventory)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Kuyu bilgileri başarıyla güncellendi.")
+            return redirect("inventory")
+    else:
+        form = InventoryAdminForm(instance=inventory)
+
+    context = {
+        "form": form,
+        "inventory": inventory,
+    }
+
+    return render(request, "inventory_admin_update.html", context)
+    
+@admin
 def add_inventory(request):
     next_url = request.GET.get('next')
     if request.method == 'POST':
@@ -1132,6 +1153,32 @@ def order_show(request, pk,page=None):
         'page' : page if page else None,
         }
     data['html_form'] = render_to_string('modal/order_edit.html', context, request=request, )
+    return JsonResponse(data)
+
+def order_plug_edit(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+    data = {}
+
+    if request.method == "POST":
+        form = OrderPlugEditForm(request.POST, instance=order)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Fiş bilgileri başarıyla güncellendi.")
+        else:
+            messages.warning(request, form.errors.as_ul())
+        return redirect("all_order_page")
+        
+    context = {
+        "order": order,
+    }
+
+    data["html_form"] = render_to_string(
+        "modal/order_plug_edit.html",
+        context,
+        request=request,
+    )
+
     return JsonResponse(data)
 
 @admin

@@ -1,0 +1,39 @@
+<div class="modal-header">
+    <h4 class="modal-title" id="exampleModalLabel2">Emir Numaralarını Düzenle</h4>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<hr>
+<form method="POST" action="{% url 'order_plug_edit' order.pk %}">
+    {% csrf_token %}
+<div class="modal-body">
+    <div class="row g-2">
+        <input type="hidden" name="id" value="{{order.id}}" >
+        <div class="col mb-0">
+            {% if order.disassembly_plug %}
+            <label class="form-label" >Demontaj Fişi</label>
+            <input type="number" name="disassembly_plug" class="form-control"  value="{{order.disassembly_plug}}" >
+            {% endif %}
+        </div>
+        <div class="col mb-0">
+            {% if order.assembly_plug  %}
+            <label  class="form-label">Montaj Fişi</label>
+            <input  type="number" name="assembly_plug" class="form-control" value="{{order.assembly_plug}}" >
+            {% endif %}
+        </div>
+        <div class="col mb-0">
+            {% if order.entrance_plug %}
+            <label  class="form-label">Atölye & Tamir Fişi</label>
+            <input  type="number" name="entrance_plug" class="form-control" value="{{order.entrance_plug}}" >
+            {% endif %}
+        </div>
+    </div>
+    
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+    Kapat
+    </button>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</div>
+</form>
+

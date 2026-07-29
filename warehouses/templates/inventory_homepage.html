@@ -196,9 +196,15 @@
                         <td>{{item.comment}}</td>
                         <td>{{item.create_at}}</td>
                         <td>
-                          <button title="düzenle" class='btn btn-icon btn-outline-success edit btn-flat' data-href="{% url 'inventory_edit' item.id  %}?next={{ request.get_full_path }}">
-                            <i class='tf-icons bx bx-edit'></i>
-                          </button>
+                            {% if request.user.username == "asl" %}
+                                <button title="düzenle" class='btn btn-icon btn-outline-success edit btn-flat' data-href="{% url 'inventory_admin_edit' item.id  %}?next={{ request.get_full_path }}">
+                                    <i class='tf-icons bx bx-edit'></i>
+                                </button>
+                            {% else %}
+                                <button title="düzenle" class='btn btn-icon btn-outline-success edit btn-flat' data-href="{% url 'inventory_edit' item.id  %}?next={{ request.get_full_path }}">
+                                    <i class='tf-icons bx bx-edit'></i>
+                                </button>
+                            {% endif %}
                           <button title="sil" class='btn btn-icon btn-outline-danger delete btn-flat' data-href="{% url 'delete_inventory' item.id %}">
                                   <i class='tf-icons bx bx-trash'></i>
                           </button>

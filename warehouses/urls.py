@@ -28,7 +28,7 @@ urlpatterns = [
     path("envanter_ekle/", add_inventory, name="add_inventory"),
     path("envanter_sil/<int:id>/", delete_inventory, name="delete_inventory"),
     path("export-inventory/", export_inventory, name="export_inventory"),
-    
+    path("inventory/<int:pk>/update/",inventory_admin_edit,name="inventory_admin_edit"),
     # İkinci el
     path("ikinci_el/", seconhand, name="seconhand"),
     path("ikinci_el_pompa_sil/<int:id>/", delete_seconhand_pump, name="delete_seconhand_pump"),
@@ -67,6 +67,7 @@ urlpatterns = [
     path('geridön/<int:pk>/', order_go_back, name='order_go_back'),
     path('iş_emri_göster/<int:pk>/<str:page>/update/', order_show, name='order_show'),
     path('iş_emri_göster/<int:pk>/update/', order_show, name='order_show'),
+    path('iş_emri_düzenle/<int:pk>/edit/', order_plug_edit, name='order_plug_edit'),
     path("islemler/<int:id>/", transactions, name="transactions"),
     path("islemler/<int:id>/<int:debt_id>/", transactions, name="transactions"),
     path("export-seconhand/", export_seconhand, name="export_seconhand"),

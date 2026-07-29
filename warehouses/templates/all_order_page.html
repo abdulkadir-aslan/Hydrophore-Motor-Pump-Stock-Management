@@ -67,6 +67,7 @@
                             <tr>
                                 <th>#</th>
                                 <th></th>
+                                <th>İş Emri No</th>
                                 <th>Ç. Fişi </th>
                                 <th>Ç. Fişi Trh.</th>
                                 <th>Kuyu No</th>
@@ -158,6 +159,41 @@
                                             <span class="glyphicon glyphicon-pencil"></span> 
                                             <i class='tf-icons bx bx-show'></i>
                                         </button>
+                                        <button type="button"
+                                            class="btn btn-icon btn-outline-success js-update-book btn-flat"
+                                            data-url="{% url 'order_plug_edit' pk=item.id %}" title="İş Emri Düzenle">
+                                            <span class="glyphicon glyphicon-pencil"></span> 
+                                            <i class=' tf-icons bx bx-edit'></i>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0);" 
+                                        class="{% if item.outlet_plug %}copy-order{% else %}text-muted{% endif %}"
+                                        {% if not item.outlet_plug %}
+                                        style="pointer-events:none; cursor:not-allowed;"
+                                        {% endif %}
+
+                                        {% if item.outlet_plug %}
+                                        data-well="{{ item.inventory.well_number }}"
+                                        data-district="{{ item.inventory.get_district_display }}"
+                                        data-address="{{ item.inventory.address }}"
+                                        data-disassembly="{{ item.inventory.disassembly_depth }}"
+                                        data-mounting="{{ item.inventory.mounting_depth }}"
+                                        data-tank="{{ item.inventory.tank_info }}"
+                                        data-pipe="{{ item.inventory.pipe_type }}"
+                                        data-cable="{{ item.inventory.cable }}"
+
+                                        data-motor-diameter="{% if item.mounted_engine %}{{ item.mounted_engine.get_engine_type_display }}{% else %}{{ item.inventory.engine.get_engine_type_display }}{% endif %}"
+                                        data-motor-brand="{% if item.mounted_engine %}{{ item.mounted_engine.engine_mark }}{% else %}{{ item.inventory.engine.engine_mark }}{% endif %}"
+                                        data-motor-power="{% if item.mounted_engine %}{{ item.mounted_engine.engine_power }}{% else %}{{ item.inventory.engine.engine_power }}{% endif %}"
+                                        data-motor-serial="{% if item.mounted_engine %}{{ item.mounted_engine.serialnumber }}{% else %}{{ item.inventory.engine.serialnumber }}{% endif %}"
+
+                                        data-pump="{% if item.mounted_pump %}{{ item.mounted_pump.pump_type }}{% else %}{{ item.inventory.pump.pump_type }}{% endif %}"
+                                        data-pump-brand="{% if item.mounted_pump %}{{ item.mounted_pump.pump_mark }}{% else %}{{ item.inventory.pump.pump_mark }}{% endif %}"
+                                        {% endif %}
+                                        >
+                                            E{{ item.work_order_plug }}
+                                        </a>
                                     </td>
                                     <td>{{ item.outlet_plug }}</td>
                                     <td>{{ item.outlet_plug_date }}</td>
@@ -269,6 +305,41 @@
     </div>
 </div>
 
+<script>
+document.querySelectorAll('.copy-order').forEach(el => {
+    el.addEventListener('click', function () {
+
+        const text = `~ *PP${this.dataset.well} ${this.dataset.district} ${this.dataset.address}*
+*DEMONTAJ DERİNLİĞİ:* ${this.dataset.disassembly} METRE
+*MONTAJ DERİNLİĞİ:* ${this.dataset.mounting} METRE
+*NEREYE BASIYOR:* ${this.dataset.tank}
+*BORU DİŞİ:* ${this.dataset.pipe}
+*KABLO TİPİ/TEK-ÇİFT:* ${this.dataset.cable}
+*MOTOR ÇAPI:* ${this.dataset.motorDiameter}
+*MOTOR MARKASI:* ${this.dataset.motorBrand}
+*MOTOR GÜCÜ:* ${this.dataset.motorPower} HP
+*MOTOR SERİ NO:* ${this.dataset.motorSerial}
+*POMPA:* ${this.dataset.pump}
+*POMPA MARKASI:* ${this.dataset.pumpBrand}
+*MONTAJ YAPAN:* 
+*TARİH:* `;
+// fallback kopyalama
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            document.execCommand("copy");
+            alert("Bilgiler kopyalandı ✅");
+        } catch (err) {
+            alert("Kopyalama başarısız ❌");
+        }
+
+        document.body.removeChild(textarea);
+    });
+});
+</script>
 {% endblock content %}
 
 

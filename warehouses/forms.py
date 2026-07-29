@@ -268,6 +268,41 @@ class NewInventoryForm(ModelForm):
             )
         return cleaned_data
 
+class InventoryAdminForm(forms.ModelForm):
+    class Meta:
+        model = Inventory
+        fields = [
+            "well_number",
+            "district",
+            "address",
+            "disassembly_depth",
+            "mounting_depth",
+            "tank_info",
+            "pipe_type",
+            "cable",
+            "engine",
+            "pump",
+            "flow",
+            "comment",
+            "status",
+        ]
+
+        widgets = {
+            "well_number": forms.TextInput(attrs={"class": "form-control"}),
+            "district": forms.Select(attrs={"class": "form-select"}),
+            "address": forms.TextInput(attrs={"class": "form-control"}),
+            "disassembly_depth": forms.NumberInput(attrs={"class": "form-control"}),
+            "mounting_depth": forms.NumberInput(attrs={"class": "form-control"}),
+            "tank_info": forms.TextInput(attrs={"class": "form-control"}),
+            "pipe_type": forms.TextInput(attrs={"class": "form-control"}),
+            "cable": forms.TextInput(attrs={"class": "form-control"}),
+            "engine": forms.Select(attrs={"class": "form-select select2"}),
+            "pump": forms.Select(attrs={"class": "form-select select2"}),
+            "flow": forms.TextInput(attrs={"class": "form-control"}),
+            "comment": forms.Textarea(attrs={"class": "form-control", "rows": 4}),
+            "status": forms.Select(attrs={"class": "form-select"}),
+        }
+
 class WarehousePumpForm(ModelForm):
     class Meta:
         model = NewWarehousePump
@@ -533,6 +568,73 @@ class OrderEditForm(forms.ModelForm):
                     "Bu çıkış numarası *HİDROFOR* işlemlerinde kullanılmıştır."
                 )
             return entrance_plug
+
+class OrderPlugEditForm(forms.ModelForm):
+    class Meta:
+        model = Order
+        fields = [
+            "disassembly_plug",
+            "assembly_plug",
+            "entrance_plug",
+        ]
+
+    def clean_disassembly_plug(self):
+        disassembly_plug = self.cleaned_data.get("disassembly_plug")
+
+        if disassembly_plug:
+            qs = Order.objects.filter(disassembly_plug=disassembly_plug)
+
+            # Düzenlenen kaydı hariç tut
+            if self.instance.pk:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                raise forms.ValidationError(
+                    f"{disassembly_plug} numaralı Demontaj Fişi daha önce kullanılmıştır."
+                )
+
+        return disassembly_plug
+
+    def clean_assembly_plug(self):
+        assembly_plug = self.cleaned_data.get("assembly_plug")
+
+        if assembly_plug:
+            qs = Order.objects.filter(assembly_plug=assembly_plug)
+
+            # Düzenlenen kaydı hariç tut
+            if self.instance.pk:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                raise forms.ValidationError(
+                    f"{assembly_plug} numaralı Montaj Fişi daha önce kullanılmıştır."
+                )
+
+        return assembly_plug
+
+    def clean_entrance_plug(self):
+        entrance_plug = self.cleaned_data.get("entrance_plug")
+
+        if entrance_plug:
+            qs = Order.objects.filter(entrance_plug=entrance_plug)
+
+            # Düzenlenen kaydı hariç tut
+            if self.instance.pk:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                raise forms.ValidationError(
+                    f"{entrance_plug} numaralı Atölye Fişi daha önce kullanılmıştır."
+                )
+
+            if WorkshopExit.objects.filter(
+                workshop_dispatch_slip_number=entrance_plug
+            ).exists():
+                raise forms.ValidationError(
+                    "Bu çıkış numarası HİDROFOR işlemlerinde kullanılmıştır."
+                )
+
+        return entrance_plug
 
 class WorkshopExitSlipForm(forms.ModelForm):
     class Meta:
