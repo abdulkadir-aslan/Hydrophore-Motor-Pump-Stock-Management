@@ -556,7 +556,7 @@ def workshop_exit_delete(request, id):
     return redirect('outbound_work_order')
 
 def all_workshop_exit(request):
-    queryset = WorkshopExit.objects.filter(status="passive").order_by('-id')
+    queryset = WorkshopExit.objects.filter(status="passive").order_by('-workshop_dispatch_slip_number')
     
     hydrophore_filter = WorkshopExitFilter(request.GET, queryset=queryset)
     filtered_qs = hydrophore_filter.qs

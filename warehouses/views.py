@@ -1470,7 +1470,7 @@ def transactions(request,id, debt_id=None):
     return render(request, "transactions.html", {
         "form": form,
         "inventory": inventory,
-        "end_order" : Order.objects.filter(inventory=inventory).order_by("id").first()
+        "end_order" : Order.objects.filter(inventory=inventory).order_by("-work_order_plug").first()
     })
 
 def create_workshop_exit_slip(modalname, modal):
