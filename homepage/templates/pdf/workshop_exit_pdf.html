@@ -1,11 +1,14 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ŞUSKİ Atölye Çıkış Fişi - {{ order.entrance_plug }} </title>
+  <title>ŞUSKİ Atölye Çıkış Fişi - {{ order.entrance_plug }}</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <style>
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -15,6 +18,7 @@
       margin: 0;
       padding: 20px;
     }
+
     .container {
       max-width: 210mm;
       margin: 0 auto;
@@ -22,138 +26,445 @@
       box-sizing: border-box;
       background: white;
     }
-    
-    .header { text-align: center; margin-bottom: 2px;margin-top: 4px }
-    .logo-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .logo-left, .logo-right { width: 90px; height: 90px; background: #eee; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #555; }
-    .title { font-weight: bold; font-size: 15px; margin: 2px 0; }
-    .subtitle { font-size: 13px; font-weight: bold; }
-    .info-block { margin: 10px 0 6px; }
-    .row-label { display: flex; margin-bottom: 3px; }
-    .label { width: 160px;  }
-    .value { flex: 1; border-bottom: 1px dotted #444; min-height: 18px; }
-    .kuyu-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
-    .kuyu-table th, .kuyu-table td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: middle; }
-    .kuyu-table th { background: #f0f0f0; font-weight: bold; }
-    .islem { margin: 12px 0; line-height: 1.4; }
-    .imza-alan { display: flex; justify-content: space-between; margin-top: 35px; }
-    .imza-kutu { width: 48%; }
-    .footer { text-align: right; font-size: 12px; margin-top: 20px; }
-    @media print { body { margin: 0; padding: 0; } .container { padding: 0; margin: 0; box-shadow: none; } }
+
+    /* ÜST DOKÜMAN ALANI */
+    .document-header {
+      width: 100%;
+      margin-top: 4px;
+      border-top: 1px solid #000;
+      padding-top: 5px;
+    }
+
+    .document-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 105px;
+      padding: 0 10px;
+    }
+
+    .document-logo {
+        width: 58%;
+        display: flex;
+        align-items: center;
+    }
+
+    .document-logo img {
+        width: 260px;
+        height: 90px;
+        object-fit: contain;
+    }
+
+    .document-info {
+        width: 42%;
+        font-family: "Times New Roman", serif;
+        font-size: 14px;
+        color: #777;
+        font-weight: bold;
+    }
+
+    .document-info-row {
+        display: flex;
+        line-height: 19px;
+    }
+
+    .document-info-label {
+        width: 112px;
+        flex-shrink: 0;
+    }
+
+    .document-info-separator {
+        width: 18px;
+        text-align: center;
+    }
+
+    .document-info-value {
+        flex: 1;
+        font-weight: normal;
+    }
+
+    .document-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: bold;
+      color: #777;
+      border-top: 1px solid #000;
+      border-bottom: 1.5px solid #000;
+      margin-top: 5px;
+      padding: 2px 0;
+    }
+
+    /* FORM ALANLARI */
+    .header {
+      text-align: center;
+      margin-bottom: 2px;
+      margin-top: 4px;
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 15px;
+      margin: 2px 0;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .info-block {
+      margin: 10px 0 6px;
+    }
+
+    .row-label {
+      display: flex;
+      margin-bottom: 3px;
+    }
+
+    .label {
+      width: 160px;
+    }
+
+    .value {
+      flex: 1;
+      border-bottom: 1px dotted #444;
+      min-height: 18px;
+    }
+
+    .kuyu-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .kuyu-table th,
+    .kuyu-table td {
+      border: 1px solid #000;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .kuyu-table th {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+
+    .islem {
+      margin: 12px 0;
+      line-height: 1.4;
+    }
+
+    .imza-alan {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 35px;
+    }
+
+    .imza-kutu {
+      width: 48%;
+    }
+
+    .footer {
+      text-align: right;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    /* YAZDIRMA */
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .document-header {
+        page-break-inside: avoid;
+      }
+    }
+
   </style>
 </head>
+
 <body>
 
 <div class="container">
 
-  <div class="logo-row">
-    <div class="logo-left">
-        <img src="{% static 'assets/img/pdf/buyuksehir.png' %}" alt="ŞÜSKİ Logo Sol" style="width: 140px; height: 140px; object-fit: contain;">
+  <!-- ÜST DOKÜMAN BAŞLIĞI -->
+
+  <div class="document-header">
+
+    <div class="document-header-top">
+
+      <!-- SOL LOGO -->
+      <div class="document-logo">
+        <img
+          src="{% static 'assets/img/pdf/suski.png' %}"
+          alt="ŞUSKİ Logo"
+        >
+      </div>
+
+      <!-- SAĞ DOKÜMAN BİLGİLERİ -->
+      <div class="document-info">
+
+        <div class="document-info-row">
+          <span class="document-info-label">Doküman No</span>
+          <span class="document-info-value">: ŞUSKİ.TL.53.F.03</span>
+        </div>
+
+        <div class="document-info-row">
+          <span class="document-info-label">Doküman Tarihi</span>
+          <span class="document-info-value">: 30.11.2026</span>
+        </div>
+
+        <div class="document-info-row">
+          <span class="document-info-label">Rev. Tarihi</span>
+          <span class="document-info-value">: -</span>
+        </div>
+
+        <div class="document-info-row">
+          <span class="document-info-label">Rev. No</span>
+          <span class="document-info-value">: 00</span>
+        </div>
+
+        <div class="document-info-row">
+          <span class="document-info-label">Sayfa</span>
+          <span class="document-info-value">: 1 / 1</span>
+        </div>
+
+      </div>
+
     </div>
-    <div class="header">
-    <div class="title">ŞUSKİ GENEL MÜDÜRLÜĞÜ</div>
-    <div class="title">MEKANİK TESİSLER ŞUBE MÜDÜRLÜĞÜ</div>
-    <div class="subtitle">BAKIM ONARIM FİŞİ</div>
-  </div>
-    <div class="logo-right">
-        <img src="{% static 'assets/img/pdf/suski.jpg' %}" alt="ŞÜSKİ Logo Sağ" style="width: 150px; height: 150px; object-fit: contain;">
+
+    <!-- FORM BAŞLIĞI -->
+    <div class="document-title">
+      AG SERİSİ BAKIM ONARIM FORMU (ATÖLYEDEN TAMİRE GİDEN)
     </div>
+
   </div>
 
-<br><br>
-<div class="row">
+  <br>
+
+  <!-- İHALE VE MALZEME BİLGİLERİ -->
+
+  <div class="row">
+
     <div class="col" style="text-align: left;margin-bottom: 5px;">
-        <div><i> İhale Kayıt No : 2025 / 1946409</i></div>
-        <div><i>Kurum : </i>ŞUSKİ GENEL MÜDÜRLÜĞÜ</div>
-        <br>
-        <h4><strong>TAMİRE GİDEN MALZEME BİLGİSİ</strong></h4>
+
+      <div>
+        <i>İhale Kayıt No : 2025 / 1946409</i>
+      </div>
+
+      <div>
+        <i>Kurum : </i>ŞUSKİ GENEL MÜDÜRLÜĞÜ
+      </div>
+
+      <br>
+
+      <h4>
+        <strong>TAMİRE GİDEN MALZEME BİLGİSİ</strong>
+      </h4>
+
     </div>
 
     <div class="col text-end" style="margin-bottom: 5px;">
-        <div><strong>Sıra : AG  {{ order.entrance_plug }}</strong></div>
-        <div><strong>Tarih : </strong>{{ order.entrance_plug_date|date:"d.m.Y" }}</div>
+
+      <div>
+        <strong>Sıra : AG {{ order.entrance_plug }}</strong>
+      </div>
+
+      <div>
+        <strong>Tarih : </strong>
+        {{ order.entrance_plug_date|date:"d.m.Y" }}
+      </div>
+
     </div>
-</div>
-  <div class="info-block">
-    <div class="row-label"><span class="label">Kuyu Numarası</span><span class="value">: {{ order.inventory.well_number }}</span></div>
-    <div class="row-label"><span class="label">İlçe</span><span class="value">: {{ order.inventory.get_district_display }} </span></div>
-    <div class="row-label"><span class="label">Mahalle</span><span class="value">: {{ order.inventory.address }}  </span></div>
+
   </div>
 
+  <!-- KUYU BİLGİLERİ -->
+
   <div class="info-block">
-    <div class="row-label"><span class="label">Motor Tipi</span><span class="value">: {{ order.disassembled_engine.get_engine_type_display }} </span></div>
-    <div class="row-label"><span class="label">Motor Markası</span><span class="value">: {{ order.disassembled_engine.engine_mark }} </span></div>
-    <div class="row-label"><span class="label">Motor Gücü</span><span class="value">: {{ order.disassembled_engine.engine_power }} {% if order.disassembled_engine %}HP{% endif %}  </span></div>
-    <div class="row-label"><span class="label">Motor Seri No</span><span class="value">: {{ order.disassembled_engine.serialnumber }}  </span></div>
-    <div class="row-label"><span class="label">Pompa Tipi</span><span class="value">: {{ order.disassembled_pump.pump_type }} </span></div>
-    <div class="row-label"><span class="label">Pompa Markası</span><span class="value">: {{ order.disassembled_pump.pump_mark.engine_mark }}</span></div>
+
+    <div class="row-label">
+      <span class="label">Kuyu Numarası</span>
+      <span class="value">: {{ order.inventory.well_number }}</span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">İlçe</span>
+      <span class="value">: {{ order.inventory.get_district_display }}</span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">Mahalle</span>
+      <span class="value">: {{ order.inventory.address }}</span>
+    </div>
+
   </div>
 
-    <br>
+  <!-- MOTOR VE POMPA BİLGİLERİ -->
+
+  <div class="info-block">
+
+    <div class="row-label">
+      <span class="label">Motor Tipi</span>
+      <span class="value">: {{ order.disassembled_engine.get_engine_type_display }}</span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">Motor Markası</span>
+      <span class="value">: {{ order.disassembled_engine.engine_mark }}</span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">Motor Gücü</span>
+      <span class="value">
+        : {{ order.disassembled_engine.engine_power }}
+        {% if order.disassembled_engine %}HP{% endif %}
+      </span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">Motor Seri No</span>
+      <span class="value">: {{ order.disassembled_engine.serialnumber }}</span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">Pompa Tipi</span>
+      <span class="value">: {{ order.disassembled_pump.pump_type }}</span>
+    </div>
+
+    <div class="row-label">
+      <span class="label">Pompa Markası</span>
+      <span class="value">: {{ order.disassembled_pump.pump_mark.engine_mark }}</span>
+    </div>
+
+  </div>
+
+  <br>
+
+  <!-- MEGER VE DİĞER DEĞERLER -->
+
   <div class="row">
+
     <div class="col" style="text-align: left;margin-bottom: 5px;">
-        <div> MEGER DEĞERİ:</div>
-        <div> METRAJ :</div>
-        <div> AMPER : </div>
-        <div> DEBİ : </div>
-        <br>
+
+      <div>MEGER DEĞERİ:</div>
+      <div>METRAJ :</div>
+      <div>AMPER :</div>
+      <div>DEBİ :</div>
+
+      <br>
+
     </div>
 
     <div class="col text-center" style="margin-bottom: 5px;">
-        <div> METRAJ :</div>
-        <div> AMPER : </div>
-        <div> DEBİ : </div>
+
+      <div>METRAJ :</div>
+      <div>AMPER :</div>
+      <div>DEBİ :</div>
+
     </div>
+
   </div>
 
+  <!-- KUYU BİLGİSİ -->
+
   {% if order.situation != "installation" %}
+
   <div class="text-center mt-3 mb-1">
     <strong>KUYU BİLGİSİ (EN SON YAPILAN İŞLEME GÖRE)</strong>
   </div>
 
   <table class="kuyu-table">
+
     <tr>
       <th>DEMONTAJ DERİNLİĞİ</th>
       <td>{{ order.inventory.disassembly_depth }}</td>
+
       <th>BORU TİPİ</th>
       <td>{{ order.inventory.pipe_type }}</td>
     </tr>
+
     <tr>
       <th>MONTAJ DERİNLİĞİ</th>
       <td>{{ order.inventory.mounting_depth }}</td>
+
       <th>KABLO</th>
       <td>{{ order.inventory.cable }}</td>
     </tr>
+
     <tr>
       <th>DEPO BİLGİSİ</th>
       <td>{{ order.inventory.tank_info }}</td>
+
       <th>NOT</th>
       <td></td>
     </tr>
+
   </table>
+
   {% endif %}
+
+  <!-- AÇIKLAMA -->
+
   <div class="islem">
-    <strong>Açıklama :</strong><br>
-    
+
+    <strong>Açıklama :</strong>
+    <br>
+
   </div>
 
-  <div class="imza-alan" >
-    <div class="imza-kutu" >
-      <strong>Teslim Alan</strong><br>
-      Adı-Soyadı : ................................<br>
-      İmza        :
+  <!-- İMZA ALANLARI -->
+
+  <div class="imza-alan">
+
+    <div class="imza-kutu">
+
+      <strong>Teslim Alan</strong>
+      <br>
+
+      Adı-Soyadı : ................................
+      <br>
+
+      İmza :
+
     </div>
 
     <div class="imza-kutu">
-      <strong>Teslim Eden</strong><br>
-      Adı-Soyadı : İbrahim DAĞDEVİREN<br>
-      <br> 
-      İmza        :
+
+      <strong>Teslim Eden</strong>
+      <br>
+
+      Adı-Soyadı : İbrahim DAĞDEVİREN
+      <br>
+
+      İmza :
+
     </div>
+
   </div>
 
+  <!-- ALT BİLGİ -->
+<br>
+<br>
+<br><br><br>
   <div class="footer">
-    <strong>PP {{ order.inventory.well_number }} &nbsp;&nbsp; C {{ order.outlet_plug }}</strong>
+
+    <strong>
+      PP {{ order.inventory.well_number }}
+      &nbsp;&nbsp;
+      C {{ order.outlet_plug }}
+    </strong>
+
   </div>
 
 </div>

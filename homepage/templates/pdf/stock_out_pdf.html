@@ -107,29 +107,137 @@
       body { margin: 0; padding: 0; }
       .container { padding: 0; margin: 0; box-shadow: none; }
     }
+    
+    /* ÜST DOKÜMAN ALANI */
+    .document-header {
+      width: 100%;
+      margin-top: 4px;
+      border-top: 1px solid #000;
+      padding-top: 5px;
+    }
+
+    .document-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 105px;
+      padding: 0 10px;
+    }
+
+    .document-logo {
+        width: 58%;
+        display: flex;
+        align-items: center;
+    }
+
+    .document-logo img {
+        width: 260px;
+        height: 90px;
+        object-fit: contain;
+    }
+
+    .document-info {
+        width: 42%;
+        font-family: "Times New Roman", serif;
+        font-size: 14px;
+        color: #777;
+        font-weight: bold;
+    }
+
+    .document-info-row {
+        display: flex;
+        line-height: 19px;
+    }
+
+    .document-info-label {
+        width: 112px;
+        flex-shrink: 0;
+    }
+
+    .document-info-separator {
+        width: 18px;
+        text-align: center;
+    }
+
+    .document-info-value {
+        flex: 1;
+        font-weight: normal;
+    }
+
+    .document-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: bold;
+      color: #777;
+      border-top: 1px solid #000;
+      border-bottom: 1.5px solid #000;
+      margin-top: 5px;
+      padding: 2px 0;
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
 
-  <div class="logo-row">
-    <div class="logo-left">
-      <img src="{% static 'assets/img/pdf/buyuksehir.png' %}" style="width: 140px; height: 140px; object-fit: contain;">
+  
+<!-- ÜST DOKÜMAN BAŞLIĞI -->
+
+<div class="document-header">
+
+    <div class="document-header-top">
+
+        <!-- SOL LOGO -->
+        <div class="document-logo">
+            <img
+                src="{% static 'assets/img/pdf/suski.png' %}"
+                alt="ŞUSKİ Logo"
+            >
+        </div>
+
+        <!-- SAĞ DOKÜMAN BİLGİLERİ -->
+        <div class="document-info">
+
+            <div class="document-info-row">
+                <span class="document-info-label">Doküman No</span>
+                <span class="document-info-value">: ŞUSKİ.TL.53.F.01</span>
+            </div>
+
+            <div class="document-info-row">
+                <span class="document-info-label">Doküman Tarihi</span>
+                <span class="document-info-value">: 30.11.2026</span>
+            </div>
+
+            <div class="document-info-row">
+                <span class="document-info-label">Rev. Tarihi</span>
+                <span class="document-info-value">: -</span>
+            </div>
+
+            <div class="document-info-row">
+                <span class="document-info-label">Rev. No</span>
+                <span class="document-info-value">: 00</span>
+            </div>
+
+            <div class="document-info-row">
+                <span class="document-info-label">Sayfa</span>
+                <span class="document-info-value">: 1 / 1</span>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="header">
-      <div class="title">ŞUSKİ GENEL MÜDÜRLÜĞÜ</div>
-      <div class="title">MOTOPOMP ATÖLYESİ</div>
-      <div class="subtitle">TESLİM MAKBUZU</div>
+    <!-- FORM BAŞLIĞI -->
+    <div class="document-title">
+        MEKANİK ATÖLYESİ MALZEME ÇIKIŞ FORMU
     </div>
 
-    <div class="logo-right">
-      <img src="{% static 'assets/img/pdf/suski.jpg' %}" style="width: 150px; height: 150px; object-fit: contain;">
-    </div>
-  </div>
+</div>
 
-  <br><br>
+<br>
+
+<!-- TESLİM EDİLEN MALZEME -->
+
 
   <div class="text-center mb-2">
     <strong>TESLİM EDİLEN MALZEMENİN </strong>
@@ -174,7 +282,6 @@
     <div class="imza-kutu">
       <strong>Teslim Eden</strong><br>
       Adı-Soyadı : İbrahim DAĞDEVİREN<br>
-      <br> 
       İmza        :
     </div>
   </div>
